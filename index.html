@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clasificador Web de Evidencias OVNI</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <header class="header-principal">
+        <div class="header-contenido">
+            <div class="logo-titulo">
+                <img src="img/logo-departamento.png" alt="Logotipo Departamento" class="img-logo">
+                <div>
+                    <h1>DEPARTAMENTO DE DESCLASSIFICATION FANI</h1>
+                    <p class="subtitulo">Herramienta interactiva de clasificación de OVNIs/FANI</p>
+                </div>
+            </div>
+            </div>
+    </header>
+
+    <main class="contenedor-principal">
+        <p class="texto-introductorio">
+            El sistema procesará la simulación de clasificación de evidencias de forma interactiva. Los resultados se guardarán en el archivo oficial de expedientes según su nivel de confiabilidad.
+        </p>
+
+        <section id="validador" class="panel-simulador">
+            <div class="panel-cabecera">
+                <h2>Simulador de Clasificación de Evidencia</h2>
+            </div>
+            
+            <div class="panel-cuerpo">
+                <form id="formulario-ovni">
+                    <p class="etiqueta-seccion">Ingreso de evidencia:</p>
+
+                    <div class="fila-formulario">
+                        <div class="columna-campo">
+                            <label for="nombreReporte">Nombre del Reporte / Código de Expediente</label>
+                            <input type="text" id="nombreReporte" placeholder="Ej. Caso Roswell 2026" required>
+                            <span class="error-mensaje" id="error-nombre"></span>
+                        </div>
+                        <div class="columna-campo">
+                            <label for="lugarAvistamiento">Lugar del Avistamiento</label>
+                            <input type="text" id="lugarAvistamiento" placeholder="Ej. Nevada, EE.UU." required>
+                            <span class="error-mensaje" id="error-lugar"></span>
+                        </div>
+                    </div>
+
+                    <div class="fila-formulario alineacion-inferior">
+                        <div class="columna-campo">
+                            <label for="cantidadTestigos">Cantidad de Testigos</label>
+                            <input type="number" id="cantidadTestigos" min="0" placeholder="1" required>
+                            <span class="error-mensaje" id="error-testigos"></span>
+                        </div>
+                        <div class="columna-opciones">
+                            <label>Evidencias Multimedia Disponibles</label>
+                            <div class="contenedor-checkboxes">
+                                <label class="item-check"><input type="checkbox" id="tieneVideo" value="3"> Tiene Video</label>
+                                <label class="item-check"><input type="checkbox" id="tieneImagen" value="2"> Tiene Imagen</label>
+                                <label class="item-check"><input type="checkbox" id="tieneRadar" value="4"> Detectado por Radar</label>
+                            </div>
+                        </div>
+                        <div class="columna-decorativa">
+                            <img src="img/iconos-rastreo.png" alt="Sensores de Rastreo" class="img-decorativa-formulario">
+                        </div>
+                    </div>
+
+                    <div class="fila-formulario">
+                        <div class="columna-completa">
+                            <label for="explicacionCientifica">¿Existe una explicación científica probable?</label>
+                            <select id="explicacionCientifica" required>
+                                <option value="">-- Seleccione una respuesta --</option>
+                                <option value="si">Sí, es altamente probable</option>
+                                <option value="no">No, no hay una explicación clara (+3 pts)</option>
+                            </select>
+                            <span class="error-mensaje" id="error-explicacion"></span>
+                        </div>
+                    </div>
+
+                    <div class="fila-centrada-imagen">
+                        <img src="img/siluetas-ovnis.png" alt="Tipos de Objetos Registrados" class="img-siluetas">
+                    </div>
+
+                    <div class="fila-formulario">
+                        <div class="columna-completa">
+                            <label for="descripcion">Descripción Breve de los Hechos</label>
+                            <textarea id="descripcion" rows="3" placeholder="Ingrese una descripción breve del comportamiento u origen del objeto..." required></textarea>
+                            <span class="error-mensaje" id="error-descripcion"></span>
+                        </div>
+                    </div>
+
+                    <div class="fila-acciones">
+                        <div class="espacio-vacio"></div>
+                        <div class="contenedor-botones">
+                            <button type="submit" id="btn-submit" class="btn-verde-brillante">Enviar Datos</button>
+                            <button type="button" id="btn-reiniciar" class="btn-gris">Reiniciar</button>
+                        </div>
+                        <div class="contenedor-sello">
+                            <img src="img/sello-clasificado.png" alt="Sello de Archivo Clasificado" class="img-sello">
+                        </div>
+                    </div>
+                </form>
+
+                <div id="seccion-resultado" class="panel-resultado resultado-oculto">
+                    <p><strong>Puntaje de Confiabilidad:</strong> <span id="res-puntaje">0 pts</span> (Resultado del cálculo automático)</p>
+                    <p>Estado actual de la clasificación del reporte: <span id="res-clasificacion-lista">Débil, Moderada o Fuerte</span></p>
+                    <p>Mensaje dinámico del sistema: <span id="res-mensaje-dinamico">Esperando evaluación...</span></p>
+                    <p>El sistema se encuentra listo para procesar una nueva acción.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer-simple">
+        <p>&copy; 2026 - Departamento de Desclasificación FANI. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
